@@ -364,6 +364,61 @@ installer[v1.01-int-8.25.94-4x1.44m-installer]:
 end
 
 //
+// v1.2, Int. 9.28.94, 4x1.44M
+//
+game[v1.2-int-9.28.94-4x1.44m]:
+    name = v1.2, Int. 9.28.94, 4x1.44M
+    imports = v1.01-int-8.25.94-4x1.44m
+    file[]: crc = 4eff14d1; size =    443904; name = LODERUNN.EXE
+    file[]: crc = e5a7d37d; size =      1462; name = DATA\LR_DAT07.PRD
+    file[]: crc = 3bbf5693; size =    918824; name = DATA\LR_DAT07.PRS
+end
+
+//
+// v1.2, Int. 9.28.94, 4x1.44M, Installer
+//
+installer[v1.2-int-9.28.94-4x1.44m-installer]:
+    name = v1.2, Int. 9.28.94, 4x1.44M, Installer
+    installid = v1.2-int-9.28.94-4x1.44m
+    imports = v1.01-int-8.25.94-4x1.44m-installer
+    file[]: crc = 2ffcb3ee; size =    153171; name = LODERUNN.ARJ
+    file[]: crc = 76059ad9; size =     11283; name = LR_PRD.ARJ
+    file[]: crc = f2df7865; size =      6319; name = LRTEXT.ARJ
+    file[]: crc = 3d2bb26b; size =    368781; name = LR_DAT07.ARJ
+end
+
+
+//
+// v1.3, Int. 11.1.94, 4x1.44M
+//
+game[v1.3-int-11.1.94-4x1.44m]:
+    name = v1.3, Int. 11.1.94, 4x1.44M
+    imports = v1.2-int-9.28.94-4x1.44m
+    file[]: crc = e303fc43; size =    458240; name = LODERUNN.EXE
+    file[]: crc = 0a3c2c08; size =      3382; name = DATA\LR_DAT05.PRD
+    file[]: crc = 94cbaad4; size =   1708557; name = DATA\LR_DAT05.PRS
+    file[]: crc = e5a7d37d; size =      1462; name = DATA\LR_DAT07.PRD
+    file[]: crc = 3bbf5693; size =    918824; name = DATA\LR_DAT07.PRS
+    file[]: crc = eda58513; size =     15984; name = WINDOWS\SYSTEM\JOYSTICK.CPL
+end
+
+//
+// v1.3, Int. 11.1.94, 4x1.44M, Installer
+//
+installer[v1.3-int-11.1.94-4x1.44m-installer]:
+    name = v1.3, Int. 11.1.94, 4x1.44M, Installer
+    installid = v1.3-int-11.1.94-4x1.44m
+    imports = v1.2-int-9.28.94-4x1.44m-installer
+    file[]: crc = 34ed831c; size =      1162; name = DVA.38_
+    file[]: crc = 6da73e5d; size =      7335; name = INSTALL.DAT
+    file[]: crc = 9fc8a0d6; size =      7759; name = JOYSTICK.CP_
+    file[]: crc = cd22d27b; size =    158938; name = LODERUNN.ARJ
+    file[]: crc = 95a4a756; size =   1025194; name = LR_DAT05.ARJ
+    file[]: crc = 00011aec; size =     10993; name = LR_PRD.ARJ
+    file[]: crc = 742a7736; size =      6096; name = LRTEXT.ARJ
+end
+
+//
 // v1.0, CD, Windows
 //
 game[v1.0-win]:
