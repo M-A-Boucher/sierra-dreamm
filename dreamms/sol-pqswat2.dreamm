@@ -6,6 +6,7 @@ desc[sol-pqswat2]:
 name = Police Quest: SWAT 2
 icon = sol-pqswat2.png
 machine = pc
+osenv = windows
 rootpath = C:\SIERRA\SWAT2
 launch = $(rootpath)\SETUP.EXE
 audiohw = gmidi
