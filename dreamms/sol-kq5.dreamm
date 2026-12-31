@@ -456,6 +456,33 @@ game[v0.000.149-fr-8x1.44m]:
 end
 
 //
+// v0.000.121, German, 6x1.2M, 16 Color version
+//
+game[v0.000.121-de-6x1.2m]:
+    name = v0.000.121, German, 6x1.2M, 16 Color version
+    LANGUAGE = 49
+    imports = v0.000.149-base
+    anchorfile = RESOURCE.005
+    file[]: crc = cfee5c7f; size =      3199; name = EGA320.DRV
+    file[]: crc = acc80f0d; size =      2624; name = INTERP.TXT
+    file[]: crc = 8445d7c9; size =      2747; name = MCGA320.DRV
+    file[]: crc = 21423825; size =      3688; name = MTBLAST.DRV
+    file[]: crc = 12907c57; size =    471539; name = RESOURCE.000
+    file[]: crc = 271eea63; size =   1193566; name = RESOURCE.001
+    file[]: crc = 5f6e11a2; size =    317970; name = RESOURCE.002
+    file[]: crc = 2604a2d0; size =   1110748; name = RESOURCE.003
+    file[]: crc = bc9a6d6d; size =   1209355; name = RESOURCE.004
+    file[]: crc = 5eec5010; size =    912051; name = RESOURCE.005
+    file[]: crc = 530574cd; size =      7998; name = RESOURCE.MAP
+    file[]: crc = f7899084; size =     61819; name = SIERRA.EXE
+    file[]: remove = SNDBLAST.DRV
+    file[]: crc = 5a0337d4; size =      3007; name = TANDY320.DRV
+    file[]: crc = c77a5de9; size =         5; name = VERSION
+    file[]: remove = VGA320.DRV
+    file[]: remove = VGA320BW.DRV
+end
+
+//
 // v0.000.149, German, 8x1.44M
 //
 game[v0.000.149-de-8x1.44m]:
