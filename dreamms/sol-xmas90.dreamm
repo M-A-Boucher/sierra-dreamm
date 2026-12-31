@@ -1,0 +1,193 @@
+//
+// The Seasoned Professional (Sierra On-Line 1990)
+//
+desc[sol-xmas90]:
+
+name = Season's Greetings
+icon = sol-xmas.png
+machine = pc
+osenv = dos
+rootpath = C:\SIERRA\CARD
+audiohw = speaker+sb16+adlib+mt32
+mips = $(MIPS_386SX_20)
+ramkb = 640
+filter = sierra
+
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);	srcpath = $(ifsinstallpath)
+mount[]: vpath = C:\;			srcpath = $(ifsdeltapath);	writable = true;
+
+
+//
+// graphics configuration
+//
+config[graphicssci]:
+	title = Graphics Configuration
+	option[cga]:       
+		name = CGA Monochrome (320x200)
+		videohw = cga
+		VIDEO_DRIVER = CGA320M.DRV
+		condition = file_exists("$$(rootpath)\\CGA320M.DRV")
+		end
+	option[ega]:
+		name = $(EGA_NAME) (320x200)
+		videohw = ega
+		VIDEO_DRIVER = EGA320.DRV
+		condition = file_exists("$$(rootpath)\\EGA320.DRV")
+		priority = 1
+		end
+	option[tandy]:
+		name = $(TVIDEO_NAME)
+		machine = tandy
+		videohw = cga
+		VIDEO_DRIVER = TANDY320.DRV
+		condition = file_exists("$$(rootpath)\\TANDY320.DRV")
+		end
+	option[mcga]:
+		name = $(MCGA_NAME)
+		videohw = mcga
+		VIDEO_DRIVER = MCGA320.DRV
+		condition = file_exists("$$(rootpath)\\MCGA320.DRV")
+		end
+	option[vgamono]:
+		name = Monochrome $(VGA_NAME)
+		videohw = vga
+		VIDEO_DRIVER = VGA320BW.DRV
+		condition = file_exists("$$(rootpath)\\VGA320BW.DRV")
+		end
+	option[vga]:
+		name = $(VGA_NAME)
+		videohw = vga
+		VIDEO_DRIVER = VGA320.DRV
+		condition = file_exists("$$(rootpath)\\VGA320.DRV")
+		priority = 2
+		end
+end
+
+
+//
+// sound configuration
+//
+config[sound]:
+	title = Sound Configuration
+	option[speaker]:
+		name = $(SPEAKER_NAME)
+		audiohw = speaker
+		SOUND_DRIVER = STD.DRV
+		end
+	option[cms]:
+		name = $(CMS_NAME)
+		audiohw = cms
+		SOUND_DRIVER = CMS.DRV
+		end
+	option[tandy]:
+		condition = is_tandy()
+		name = $(TAUDIO_NAME)
+		audiohw = speaker
+		SOUND_DRIVER = TANDY3V.DRV
+		end
+	option[adlib]:
+		name = $(ADLIB_NAME)
+		audiohw = adlib
+		SOUND_DRIVER = ADL.DRV
+		end
+	option[sb16]:
+		name = $(SB16_NAME)
+		condition = !is_tandy()
+		audiohw = sb16
+		SOUND_DRIVER = SNDBLAST.DRV
+		priority = 1
+		end
+	option[mt32]:
+		name = $(MT32_NAME)
+		condition = !is_tandy()
+		audiohw = mt32
+		SOUND_DRIVER = MT32.DRV
+		end
+	option[sb-mt32]:
+		name = MT-32 + Sound Blaster
+		condition = !is_tandy()
+		audiohw = sb16+mt32
+		SOUND_DRIVER = MTBLAST.DRV
+		end
+end
+
+
+CFG = [[[$(CRLF)
+	videoDrv	= $(VIDEO_DRIVER)
+	soundDrv	= $(SOUND_DRIVER)
+	kbdDrv		= IBMKBD.DRV
+	mouseDrv	= NO
+]]]
+
+
+script[init]:
+	condition = !file_exists("$$(rootpath)\\AGIDATA.OVL")
+	code = [[[$(CRLF)
+		file_save("$$(rootpath)\\RESOURCE.CFG", "$$(CFG)");
+	]]]
+end
+
+
+//
+// 1990 16-color
+//
+demo[1990-16]:
+    name = 1990 - The Seasoned Professional (16-Color)
+    anchorfile = RESOURCE.001
+	launch = $(rootpath)\SIERRA.COM
+    file[]: crc = 3cdb7101; size =      7976; name = ADL.DRV
+    file[]: crc = 9129b3df; size =      2049; name = CGA320M.DRV
+    file[]: crc = a65e8550; size =      3734; name = CMS.DRV
+    file[]: crc = d1e1bb71; size =      3191; name = EGA320.DRV
+    file[]: crc = cab3d4cf; size =      1974; name = EXPLORER.DRV
+    file[]: crc = 1f125b48; size =       449; name = IBMKBD.DRV
+    file[]: crc = 5d8cd9ba; size =      4356; name = IBMPS1.DRV
+    file[]: crc = d59e107f; size =      3884; name = JR.DRV
+    file[]: crc = 4e715078; size =      2739; name = MCGA320.DRV
+    file[]: crc = 15b7e056; size =      1989; name = MT32.DRV
+    file[]: crc = db14b81d; size =      3683; name = MTBLAST.DRV
+    file[]: crc = 85ca2250; size =    272629; name = RESOURCE.001	; exactonly = true
+    file[]: crc = c3309575; size =       600; name = RESOURCE.MAP
+    file[]: crc = f8f878db; size =     67675; name = SCIV.EXE
+    file[]: crc = 0d3eab36; size =       538; name = SIERRA.COM
+    file[]: crc = 01e980ff; size =      9674; name = SNDBLAST.DRV
+    file[]: crc = 37d01d27; size =       500; name = SPACE.COM
+    file[]: crc = dcccb200; size =      1448; name = STD.DRV
+    file[]: crc = 70c1332a; size =      4428; name = TANDY.DRV
+    file[]: crc = faa0ee15; size =      2999; name = TANDY320.DRV
+    file[]: crc = ebaf33b7; size =      3893; name = TANDY3V.DRV
+    file[]: crc = f13c8668; size =       476; name = TANDYKBD.DRV
+end
+
+//
+// 1990 256-color
+//
+demo[1990-256]:
+    name = 1990 - The Seasoned Professional (256-Color)
+    anchorfile = RESOURCE.001
+	launch = $(rootpath)\SIERRA.COM
+    file[]: crc = 3cdb7101; size =      7976; name = ADL.DRV
+    file[]: crc = a65e8550; size =      3734; name = CMS.DRV
+    file[]: crc = 1f125b48; size =       449; name = IBMKBD.DRV
+    file[]: crc = 5d8cd9ba; size =      4356; name = IBMPS1.DRV
+    file[]: crc = d59e107f; size =      3884; name = JR.DRV
+    file[]: crc = 15b7e056; size =      1989; name = MT32.DRV
+    file[]: crc = db14b81d; size =      3683; name = MTBLAST.DRV
+    file[]: crc = 957cc5cd; size =    335362; name = RESOURCE.001	; exactonly = true
+    file[]: crc = e7c6711b; size =       600; name = RESOURCE.MAP
+    file[]: crc = e7562744; size =     69515; name = SCIV.EXE
+    file[]: crc = 0d3eab36; size =       538; name = SIERRA.COM
+    file[]: crc = 01e980ff; size =      9674; name = SNDBLAST.DRV
+    file[]: crc = 37d01d27; size =       500; name = SPACE.COM
+    file[]: crc = dcccb200; size =      1448; name = STD.DRV
+    file[]: crc = 70c1332a; size =      4428; name = TANDY.DRV
+    file[]: crc = ebaf33b7; size =      3893; name = TANDY3V.DRV
+    file[]: crc = f13c8668; size =       476; name = TANDYKBD.DRV
+    file[]: crc = de2cc175; size =      4520; name = VGA320.DRV
+end
+
+end

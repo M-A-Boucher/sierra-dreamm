@@ -1,0 +1,126 @@
+//
+// Sierra Christmas Card (Sierra On-Line 1988)
+//
+desc[sol-xmas88]:
+
+name = Season's Greetings
+icon = sol-xmas.png
+machine = pc
+osenv = dos
+rootpath = C:\SIERRA\CARD
+audiohw = speaker+adlib+mt32
+mips = $(MIPS_286_10)
+ramkb = 640
+filter = sierra
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = C:\        ; srcpath = $(ifsdeltapath)  ; writable = true;
+
+//
+// graphics configuration
+//
+config[graphicssci]:
+    title = Graphics Configuration
+    option[cgamono]:
+        name = CGA Monochrome (320x200)
+        videohw = cga
+        VIDEO_DRIVER = CGA320BW.DRV
+    end
+    option[cga-composite]:       
+        name = CGA (Black & White)
+        videohw = cga
+        composite = newcga
+        VIDEO_DRIVER = CGA320C.DRV
+    end
+    option[cga]:       
+        name = $(CGA_NAME)
+        videohw = cga
+        VIDEO_DRIVER = CGA320C.DRV
+    end
+    option[ega]:
+        name = $(EGA_NAME) (320x200)
+        videohw = ega
+        VIDEO_DRIVER = EGA320.DRV
+        priority = 1
+    end
+    option[tandy]:
+        name = $(TVIDEO_NAME)
+        machine = tandy
+        videohw = cga
+        VIDEO_DRIVER = TANDY320.DRV
+    end
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[speaker]:
+        name = $(SPEAKER_NAME)
+        audiohw = speaker
+        SOUND_DRIVER = STD.DRV
+    end
+    option[jr]:
+        condition = is_tandy()
+        name = $(TAUDIO_NAME)
+        audiohw = speaker
+        SOUND_DRIVER = JR.DRV
+    end
+    option[adlib]:
+        name = $(ADLIB_NAME)
+        audiohw = adlib
+        SOUND_DRIVER = ADL.DRV
+        priority = 1
+    end
+    option[mt32]:
+        condition = !is_tandy()
+        name = $(MT32_NAME)
+        audiohw = mt32
+        SOUND_DRIVER = MT32.DRV
+    end
+end
+
+CFG = [[[$(CRLF)
+    videoDrv    = $(VIDEO_DRIVER)
+    soundDrv    = $(SOUND_DRIVER)
+    kbdDrv      = IBMKBD.DRV
+    mouseDrv    = NO
+]]]
+
+script[init]:
+    code = [[[$(CRLF)
+        file_save("$$(rootpath)\\RESOURCE.CFG", "$$(CFG)");
+    ]]]
+end
+
+//
+// 1988 SCI v1.04
+//
+demo[1988]:
+    name = 1988 - Season's Greetings
+    launch = $(rootpath)\XMAS.EXE
+    anchorfile = XMAS.EXE
+    file[]: crc = b67d927d; size =      5720; name = ADL.DRV
+    file[]: crc = 54834c4f; size =      2404; name = CGA320BW.DRV
+    file[]: crc = 47d14587; size =      2404; name = CGA320C.DRV
+    file[]: crc = 24bac835; size =      2127; name = CGA640.DRV
+    file[]: crc = f6658b70; size =      1952; name = EGA320.DRV
+    file[]: crc = 3d43a22c; size =       442; name = IBMKBD.DRV
+    file[]: crc = 4d6a59e3; size =      4988; name = IMF.DRV
+    file[]: crc = acf6166f; size =      1883; name = JR.DRV
+    file[]: crc = 3f0d0f87; size =      1552; name = MCGA320.DRV
+    file[]: crc = fdc6f217; size =       910; name = MCGA320M.DRV
+    file[]: crc = ae0ccbb9; size =      1773; name = MT32.DRV
+    file[]: crc = 85c669d6; size =    129739; name = RESOURCE.001
+    file[]: crc = 2d5041fb; size =       426; name = RESOURCE.MAP
+    file[]: crc = d038c4db; size =      1333; name = STD.DRV
+    file[]: crc = 1276b6ae; size =      1648; name = TANDY320.DRV
+    file[]: crc = 3820b6b6; size =       477; name = TANDYKBD.DRV
+    file[]: crc = 732dc1eb; size =     73823; name = XMAS.EXE
+end
+
+end

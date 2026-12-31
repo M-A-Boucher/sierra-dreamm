@@ -1,0 +1,79 @@
+//
+// Christmas Card 1986 - A Computer Christmas (Sierra On-Line 1986)
+//
+desc[sol-xmas86]:
+
+name = Season's Greetings
+icon = sol-xmas.png
+machine = pc
+osenv = dos
+rootpath = C:\SIERRA\CARD
+audiohw = speaker
+mips = $(MIPS_286_10)
+ramkb = 640
+filter = sierra
+
+// todo: add CTRL+R ENTER autokey for CGA, list CGA/mono CGA separately in AGI graphics config
+
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);	srcpath = $(ifsinstallpath)
+mount[]: vpath = C:\;			srcpath = $(ifsdeltapath);	writable = true;
+
+
+//
+// graphics configuration
+//
+config[graphicsagi]:
+    title = Graphics Configuration
+    option[cga]:       
+		name = $(CGA_NAME)
+		videohw = cga
+    end
+    option[cga-composite]:       
+		name = CGA (Composite)
+		videohw = cga
+		composite = oldcga
+    end
+    option[ega]:
+		name = $(EGA_NAME)
+		videohw = ega
+    end
+    option[tandy]:
+		name = $(TVIDEO_NAME)
+		machine = tandy
+		videohw = cga
+		priority = 1
+    end
+end
+
+
+//
+// 1986 AGI
+//
+game[1986]:
+    name = 1986 - A Computer Christmas
+    anchorfile = AGI.EXE
+	launch = $(rootpath)\AGI.EXE
+    file[]: crc = 5fa7c933; size =     34816; name = AGI.EXE
+    file[]: crc = 3d5d7bad; size =      6656; name = AGIDATA.OVL
+    file[]: crc = ea9997f2; size =        23; name = CARD.BAT
+    file[]: crc = e7c78dc1; size =      1024; name = CGA_GRAF.OVL
+    file[]: crc = c80369f0; size =       110; name = CONFIG.COM
+    file[]: crc = 33daae91; size =      1024; name = EGA_GRAF.OVL
+    file[]: crc = 29a3dcf2; size =        98; name = EXIST.COM
+    file[]: crc = fde4aeac; size =       512; name = JR_GRAF.OVL
+    file[]: crc = e7d94d15; size =       372; name = LOGDIR
+    file[]: crc = 45c18be4; size =       102; name = MAKEPATH.COM
+    file[]: crc = 6bb17aaa; size =        18; name = OBJECT
+    file[]: crc = a0cc43d0; size =       315; name = PICDIR
+    file[]: crc = 25807267; size =       450; name = READ.ME
+    file[]: crc = 45f378fe; size =       198; name = SNDDIR
+    file[]: crc = 481a9f9c; size =       762; name = VIEWDIR
+    file[]: crc = 9e37e679; size =    179887; name = VOL.0
+    file[]: crc = af629823; size =       260; name = WORDS.TOK
+end
+
+end

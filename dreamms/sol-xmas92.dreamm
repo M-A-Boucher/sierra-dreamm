@@ -1,0 +1,149 @@
+//
+// Season's Greeting Card (Sierra On-Line 1992)
+//
+desc[sol-xmas92]:
+
+name = Season's Greetings
+icon = sol-xmas.png
+machine = pc
+osenv = dos
+rootpath = C:\SIERRA\CARD
+mips = $(MIPS_486DX_33)
+audiohw = $(DIG)+$(MUS)
+ramkb = 2048
+filter = sierra
+DIG = $(null)
+MID = $(null)
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);	srcpath = $(ifsinstallpath)
+mount[]: vpath = C:\;			srcpath = $(ifsdeltapath);	writable = true;
+
+//
+// SCI graphics configuration
+//
+config[graphicssci]:
+	title = Graphics Configuration
+	option[ega]:
+		name = EGA (640x200 dithered)
+		videohw = ega
+		VID_DRIVER = EGA640.DRV
+		end
+	option[vgamono]:
+		name = Monochrome $(VGA_NAME)
+		videohw = vga
+		VID_DRIVER = VGA320BW.DRV
+		end
+	option[vga]:
+		name = $(VGA_NAME)
+		videohw = vga
+		VID_DRIVER = VGA320.DRV
+		priority = 1
+		end
+end
+
+//
+// Music configuration
+//
+config[music]:
+	title = Music Configuration
+	option[none]:
+		name = None
+		MID_DRIVER = MIDNONE.DRV
+		end
+	option[speaker]:
+		name = $(SPEAKER_NAME)
+		DIG = speaker
+		MID_DRIVER = STD.DRV
+	end
+	option[adlib]:
+		name = $(ADLIB_NAME)
+		MUS = +adlib
+		MID_DRIVER = ADL.DRV
+		priority = 1
+	end
+	option[mt32]:
+		name = $(MT32_NAME)
+		MUS = +mt32
+		MID_DRIVER = MT32.DRV
+	end
+	option[gmidi]:
+		name = $(GMIDI_NAME)
+		MUS = +gmidi
+		MID_DRIVER = GENMIDI.DRV
+	end
+end
+
+
+//
+// Sound configuration
+//
+config[digital]:
+	title = Digital Audio Configuration
+	option[none]:
+		name = None
+		DIG_DRIVER = AUDNONE.DRV
+		end
+	option[adlib]:
+		name = $(SB16_NAME)
+		DIG_DRIVER = AUDBLAST.DRV
+		DIG = sb16
+		priority = 1
+		end
+end
+
+
+CFG = [[[$(CRLF)
+	videoDrv	= $(VID_DRIVER)
+	soundDrv	= $(MID_DRIVER)
+	audioDrv	= $(DIG_DRIVER)
+	kbdDrv		= IBMKBD.DRV
+	mouseDrv	= NO
+	memoryDrv	= NO
+	minHunk		= 100k
+]]]
+
+
+script[init]:
+	code = [[[$(CRLF)
+		file_save("$$(rootpath)\\RESOURCE.CFG", "$$(CFG)");
+	]]]
+end
+
+//
+// 1992 v1.0
+//
+demo[1992]:
+    name = 1992 - Season's Greeting Card
+    anchorfile = RESOURCE.000
+	launch = $(rootpath)\SIERRA.EXE
+    file[]: crc = 71915187; size =        20; name = 65535.MAP
+    file[]: crc = 2596aa71; size =      9295; name = ADL.DRV
+    file[]: crc = f5b95851; size =      6178; name = AUDBLAST.DRV
+    file[]: crc = 86f4cd6a; size =      4874; name = AUDDISNY.DRV
+    file[]: crc = fd535e8c; size =       727; name = AUDNONE.DRV
+    file[]: crc = 7a480254; size =      5390; name = AUDPRO.DRV
+    file[]: crc = 2a8fd938; size =      4447; name = AUDPS1.DRV
+    file[]: crc = db802d98; size =      6184; name = AUDTHUND.DRV
+    file[]: crc = f55a1183; size =      5923; name = EGA640.DRV
+    file[]: crc = f4542ca0; size =      2577; name = GENMIDI.DRV
+    file[]: crc = a3355ab9; size =       564; name = IBMKBD.DRV
+    file[]: crc = bc5b5bbe; size =      4018; name = IBMPS1.DRV
+    file[]: crc = 788ce613; size =      5909; name = INTERP.ERR
+    file[]: crc = baeddd01; size =       607; name = JOYSTICK.DRV
+    file[]: crc = 16b6c7f3; size =      9327; name = MIDNONE.DRV
+    file[]: crc = 5450710b; size =      2570; name = MT32.DRV
+    file[]: crc = 03b1ca77; size =      9884; name = PROAUDIO.DRV
+    file[]: crc = 07aad945; size =    203396; name = RESOURCE.000
+    file[]: crc = 06da8646; size =     31471; name = RESOURCE.AUD
+    file[]: crc = 75a7c77f; size =       318; name = RESOURCE.MAP
+    file[]: crc = d55492d1; size =     67812; name = SIERRA.EXE
+    file[]: crc = c6c6fb9e; size =      1465; name = STD.DRV
+    file[]: crc = 6124d049; size =        11; name = VERSION
+    file[]: crc = b23e65cf; size =      7505; name = VGA320.DRV
+    file[]: crc = 19838a03; size =      5905; name = VGA320BW.DRV
+end
+
+end
